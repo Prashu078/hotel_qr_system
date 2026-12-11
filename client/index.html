@@ -2,44 +2,115 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hotel Menu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#221E4A">
+  <title>QR-Serve Menu</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23221E4A'/%3E%3Cpath fill='%23F2A900' d='M7 7h8v8H7zM17 7h8v8h-8zM7 17h8v8H7z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header>
-    <h1>🍽️ Our Menu</h1>
-    <p id="tableInfo">Table: --</p>
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#221E4A"/>
+        <path fill="#F2A900" d="M6 6h9v9H6zM17 6h9v9h-9zM6 17h9v9H6z"/>
+        <rect x="9" y="9" width="3" height="3" fill="#221E4A"/>
+        <rect x="20" y="9" width="3" height="3" fill="#221E4A"/>
+        <rect x="9" y="20" width="3" height="3" fill="#221E4A"/>
+        <rect x="17" y="17" width="4" height="4" fill="#fff"/>
+        <rect x="22" y="22" width="4" height="4" fill="#fff"/>
+        <rect x="22" y="17" width="4" height="4" fill="#F2A900"/>
+        <rect x="17" y="22" width="4" height="4" fill="#F2A900"/>
+      </svg>
+      <span>QR-Serve</span>
+    </div>
+    <div class="topbar-chip" id="tableChip"></div>
   </header>
 
-  <div id="menuContainer">
-    <!-- Menu items yahan JS se dynamically aayenge -->
-  </div>
+  <main id="app">
+    <section class="hero" id="hero">
+      <div class="viewfinder" aria-hidden="true">
+        <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+        <span class="scanline"></span>
+      </div>
+      <h1 id="heroTable">Welcome</h1>
+      <p class="hero-line" id="heroLine">Checking your table...</p>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Search the menu" autocomplete="off" aria-label="Search the menu">
+      </label>
+    </section>
 
-  <!-- Floating cart button -->
-  <div id="cartBar">
-    <span id="cartCount">0 items</span>
-    <span id="cartTotal">₹0</span>
-    <button id="viewCartBtn">View Cart</button>
-  </div>
+    <nav class="chips" id="chips" aria-label="Menu categories"></nav>
 
-  <!-- Cart Modal -->
-  <div id="cartModal" class="hidden">
-    <div class="modal-content">
-      <h2>Your Cart</h2>
-      <div id="cartItems"></div>
-      <p id="cartModalTotal">Total: ₹0</p>
-      <button id="placeOrderBtn">Place Order</button>
-      <button id="closeCartBtn">Close</button>
+    <div id="menu">
+      <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+    </div>
+    <p class="note" id="noResults" hidden></p>
+  </main>
+
+  <section class="invalid" id="invalid" hidden>
+    <h2>This QR code isn't valid</h2>
+    <p>Scan the QR code on your table again. If it still doesn't work, ask a staff member for help.</p>
+  </section>
+
+  <button class="cart-bar" id="cartBar" aria-label="Open your cart">
+    <span class="cart-count" id="cartCount">0</span>
+    <span class="cart-label">View cart</span>
+    <span class="cart-total" id="cartTotal">₹0</span>
+  </button>
+
+  <nav class="bottom-nav" aria-label="Quick actions">
+    <button id="callWaiterBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      <span>Call waiter</span>
+    </button>
+    <button id="myOrdersBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5h.01M4 12h.01M4 19h.01"/></svg>
+      <span>My orders</span>
+    </button>
+    <button id="requestBillBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+      <span>Request bill</span>
+    </button>
+  </nav>
+
+  <!-- Cart sheet -->
+  <div class="overlay" id="cartOverlay">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 id="cartTitle">Your cart</h2>
+        <button class="icon-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+      </div>
+      <div class="sheet-body" id="cartItems"></div>
+      <div class="sheet-foot">
+        <div class="total-row"><span>Total</span><strong id="cartModalTotal">₹0</strong></div>
+        <button class="primary" id="placeOrderBtn">Place order</button>
+      </div>
     </div>
   </div>
 
-  <!-- Service buttons -->
-  <div id="serviceButtons">
-    <button id="callWaiterBtn">🔔 Call Waiter</button>
-    <button id="requestBillBtn">🧾 Request Bill</button>
+  <!-- My orders sheet -->
+  <div class="overlay" id="ordersOverlay">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 id="ordersTitle">My orders</h2>
+        <button class="icon-btn" id="closeOrdersBtn" aria-label="Close orders">&times;</button>
+      </div>
+      <div class="sheet-body" id="ordersList"></div>
+      <div class="sheet-foot">
+        <p class="foot-note">Status updates on its own every few seconds.</p>
+      </div>
+    </div>
   </div>
+
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>

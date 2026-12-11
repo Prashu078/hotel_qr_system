@@ -3,63 +3,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard</title>
+  <meta name="theme-color" content="#221E4A">
+  <title>QR-Serve Admin</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23221E4A'/%3E%3Cpath fill='%23F2A900' d='M7 7h8v8H7zM17 7h8v8h-8zM7 17h8v8H7z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header>
-    <h1>⚙️ Admin Dashboard</h1>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#F4F3FA"/>
+          <path fill="#221E4A" d="M6 6h9v9H6zM17 6h9v9h-9zM6 17h9v9H6z"/>
+          <rect x="9" y="9" width="3" height="3" fill="#F2A900"/>
+          <rect x="20" y="9" width="3" height="3" fill="#F2A900"/>
+          <rect x="9" y="20" width="3" height="3" fill="#F2A900"/>
+          <rect x="17" y="17" width="4" height="4" fill="#221E4A"/>
+          <rect x="22" y="22" width="4" height="4" fill="#221E4A"/>
+          <rect x="22" y="17" width="4" height="4" fill="#F2A900"/>
+          <rect x="17" y="22" width="4" height="4" fill="#F2A900"/>
+        </svg>
+        <span>QR-Serve</span>
+        <em>Admin</em>
+      </div>
+      <a class="link-kitchen" href="../kitchen/index.html">Kitchen view</a>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Admin sections">
+      <button class="tab active" data-tab="menuTab">Menu</button>
+      <button class="tab" data-tab="tablesTab">Tables &amp; QR</button>
+      <button class="tab" data-tab="ordersTab">Orders <b class="badge" id="ordersBadge" hidden></b></button>
+      <button class="tab" data-tab="requestsTab">Requests <b class="badge" id="requestsBadge" hidden></b></button>
+    </nav>
   </header>
 
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="menuTab">Menu</button>
-    <button class="tab-btn" data-tab="tableTab">Tables & QR</button>
-    <button class="tab-btn" data-tab="ordersTab">Orders</button>
-  </div>
+  <main>
+    <!-- MENU -->
+    <section id="menuTab" class="panel active">
+      <h2>Add a dish</h2>
+      <form id="addItemForm" class="card form-grid">
+        <div class="field">
+          <label for="itemName">Dish name</label>
+          <input id="itemName" type="text" maxlength="100" required placeholder="Paneer Tikka">
+        </div>
+        <div class="field">
+          <label for="itemPrice">Price (₹)</label>
+          <input id="itemPrice" type="number" min="1" step="any" required placeholder="220">
+        </div>
+        <div class="field" id="catField"></div>
+        <div class="field">
+          <label for="itemImage">Photo path or link (optional)</label>
+          <div class="image-field">
+            <input id="itemImage" type="text" maxlength="255" placeholder="images/paneer-tikka.jpg">
+            <div class="thumb mini" id="imagePreview" aria-hidden="true"></div>
+          </div>
+        </div>
+        <button class="btn" type="submit">Add dish</button>
+      </form>
 
-  <!-- MENU TAB -->
-  <div id="menuTab" class="tab-content active">
-    <h2>Add Menu Item</h2>
-    <form id="addItemForm">
-      <input type="text" id="itemName" placeholder="Item name" required>
-      <input type="number" id="itemPrice" placeholder="Price" required>
-      <input type="number" id="itemCatId" placeholder="Category ID" required>
-      <button type="submit">Add Item</button>
-    </form>
+      <h2>Menu <small id="menuCount"></small></h2>
+      <div class="list" id="menuList"></div>
+    </section>
 
-    <h2>All Items</h2>
-    <div id="menuList"></div>
-  </div>
+    <!-- TABLES -->
+    <section id="tablesTab" class="panel">
+      <h2>Add a table</h2>
+      <form id="addTableForm" class="card inline-form">
+        <div class="field">
+          <label for="tableNo">Table number</label>
+          <input id="tableNo" type="text" maxlength="10" required placeholder="5">
+        </div>
+        <button class="btn" type="submit">Add table</button>
+      </form>
 
-  <!-- TABLES TAB -->
-  <div id="tableTab" class="tab-content">
-    <h2>Add Table</h2>
-    <form id="addTableForm">
-      <input type="text" id="tableNo" placeholder="Table number" required>
-      <button type="submit">Add Table</button>
-    </form>
+      <h2>Tables <small id="tableCount"></small></h2>
+      <div class="grid" id="tableList"></div>
+    </section>
 
-    <h2>All Tables</h2>
-    <div id="tableList"></div>
-  </div>
+    <!-- ORDERS -->
+    <section id="ordersTab" class="panel">
+      <h2>Orders <small>updates every 5 seconds</small></h2>
+      <div class="list" id="orderList"></div>
+    </section>
 
-  <!-- ORDERS TAB -->
-  <div id="ordersTab" class="tab-content">
-    <h2>All Orders</h2>
-    <div id="orderList"></div>
-  </div>
+    <!-- REQUESTS -->
+    <section id="requestsTab" class="panel">
+      <h2>Service requests <small>updates every 5 seconds</small></h2>
+      <div class="list" id="requestList"></div>
+    </section>
+  </main>
 
-  <!-- QR Modal -->
-  <div id="qrModal" class="modal hidden">
-    <div class="modal-content">
-      <h3 id="qrTableNo"></h3>
-      <img id="qrImageDisplay" src="" alt="QR Code">
-      <p id="qrUrlText" style="word-break: break-all; font-size: 12px;"></p>
-      <button id="closeQrBtn">Close</button>
+  <!-- QR modal -->
+  <div class="overlay" id="qrOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+      <h3 id="qrTitle">Table</h3>
+      <img id="qrImg" alt="QR code for this table">
+      <input id="qrLink" class="link-box" type="text" readonly aria-label="Menu link for this table">
+      <div class="modal-actions">
+        <button class="btn dark" id="copyLinkBtn" type="button">Copy link</button>
+        <a class="btn" id="qrDownload" href="#" download="qr.png">Download QR</a>
+      </div>
+      <button class="btn ghost close-btn" id="closeQrBtn" type="button">Close</button>
     </div>
   </div>
 
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+  <script src="../auth.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
