@@ -29,7 +29,8 @@ exports.generateQR = (req, res) => {
     if (results.length === 0) return res.status(404).json({ error: 'Table not found' });
 
     const table = results[0];
-    const menuUrl = `http://localhost:3000/menu?table=${table.table_id}&token=${table.qr_token}`;
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5500/client';
+    const menuUrl = `${frontendUrl}/index.html?table=${table.table_id}&token=${table.qr_token}`;
 
     QRCode.toDataURL(menuUrl, (err, qrImage) => {
       if (err) return res.status(500).json({ error: err.message });
@@ -44,6 +45,6 @@ exports.getTableByToken = (req, res) => {
   db.query('SELECT * FROM tables_master WHERE qr_token = ?', [token], (err, results) => {
     if (err) return res.status(500).json({ error: err.message });
     if (results.length === 0) return res.status(404).json({ error: 'Invalid table token' });
-    res.json(results[0]);
+        res.json({ table_id: results[0].table_id, table_no: results[0].table_no });
   });
 };

@@ -8,6 +8,11 @@ exports.createRequest = (req, res) => {
     return res.status(400).json({ error: 'table_id and type are required' });
   }
 
+   const allowedTypes = ['waiter', 'bill', 'water'];
+  if (!allowedTypes.includes(type)) {
+    return res.status(400).json({ error: 'Invalid request type' });
+  }
+
   const query = 'INSERT INTO service_request (table_id, type) VALUES (?, ?)';
   db.query(query, [table_id, type], (err, result) => {
     if (err) return res.status(500).json({ error: err.message });
@@ -33,6 +38,9 @@ exports.getAllRequests = (req, res) => {
 exports.updateRequestStatus = (req, res) => {
   const { id } = req.params;
   const { status } = req.body; // 'pending' | 'done'
+   if (!['pending', 'done'].includes(status)) {
+    return res.status(400).json({ error: 'Invalid status' });
+  }
   db.query('UPDATE service_request SET status = ? WHERE req_id = ?', [status, id], (err) => {
     if (err) return res.status(500).json({ error: err.message });
     res.json({ message: 'Request status updated' });
